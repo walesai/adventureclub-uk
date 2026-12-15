@@ -1,0 +1,154 @@
+/* Adventure Club - Richie Livingood */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #0a0a23;
+  color: #fff;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.fireworks {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+}
+
+.firework {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  animation: explode 2s ease-out infinite;
+  opacity: 0;
+}
+
+@keyframes explode {
+  0% { transform: translate(0,0) scale(0); opacity: 1; }
+  50% { opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1.5); opacity: 0; }
+}
+
+header {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem 1rem;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(5px);
+}
+
+header h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 3.5rem;
+  background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbow 3s linear infinite;
+}
+
+@keyframes rainbow {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.tagline {
+  font-size: 1.8rem;
+  margin-top: 0.5rem;
+  color: #feca57;
+  font-weight: 700;
+  text-shadow: 0 0 10px #feca57;
+}
+
+nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(0,0,0,0.6);
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 1.2rem;
+  background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+  border-radius: 50px;
+  font-weight: bold;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+nav a:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #ff6b6b;
+}
+
+main {
+  position: relative;
+  z-index: 5;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.hero img, .activity img {
+  width: 100%;
+  max-width: 900px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  margin: 1rem auto;
+  display: block;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.card:hover { transform: translateY(-10px); }
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card h3 {
+  font-family: 'Fredoka', sans-serif;
+  padding: 1rem;
+  color: #48dbfb;
+}
+
+.card p { padding: 0 1rem 1rem; }
+
+footer {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem;
+  background: rgba(0,0,0,0.7);
+  margin-top: 3rem;
+}
